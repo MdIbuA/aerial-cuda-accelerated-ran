@@ -1928,6 +1928,8 @@ def parse_order_kernel_debug(line,closest_t0_timestamp):
         packet_info = []
         rate_info = []
         current_gpu_time = 0.0
+        # Only set once an entry with packets is seen; entries before it have no reference clock
+        last_gpu_clock = None
         for ii in range(len(call_split)):
             if(call_split[ii] != ""):
                 num_packets,gpu_clock = call_split[ii].split(":")
@@ -1936,7 +1938,7 @@ def parse_order_kernel_debug(line,closest_t0_timestamp):
 
                 if(num_packets > 0):
 
-                    if(ii > 0):
+                    if(last_gpu_clock is not None):
                         clock_delta = gpu_clock - last_gpu_clock
                         duration = (clock_delta / GLOBAL_TIMER_CLOCK) * 1e6
                         current_gpu_time += duration
@@ -1953,7 +1955,7 @@ def parse_order_kernel_debug(line,closest_t0_timestamp):
                         'gpu_time': current_gpu_time,
                         })
                 
-                    if(ii > 0):
+                    if(last_gpu_clock is not None):
                         rate_info.append({
                             'log_timestamp':log_timestamp,
                             't0_timestamp': t0_timestamp,

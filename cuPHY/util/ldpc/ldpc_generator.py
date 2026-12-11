@@ -397,7 +397,7 @@ def load_from_files(path = 'NR_5G_LDPC_BaseGraphs.tar.gz'):
             for line in row_file.readlines():
                 values = [int(val) for val in line.split()]
                 if len(values) != NUM_SETS + 1:
-                    raise Exception('Incorrect number of values (%d) found in row for %s' % (len(values), file))
+                    raise Exception('Incorrect number of values (%d) found in row for %s' % (len(values), name))
                 # Add the value for each set to the appropriate row list
                 row_list.append(values[0])
                 for iLS in range(NUM_SETS):
