@@ -599,10 +599,14 @@ def wait_for_ru_thrput_start(timeout=60):
     time.sleep(5)
     log_print(f"Wait for ru_emulator throughput start ... timeout={timeout}")
     counter = 0
+    result_list = None
+    len_result = None
     while (True):
         counter += 1
         if (counter > timeout):
-            log_print(f"Wait for ru_emulator throughput start ... ({result_list[0].timestamp}) - ({len_result}) timeout")
+            # result_list may be empty/None if RU throughput was never observed
+            timestamp = result_list[0].timestamp if result_list else "no RU result"
+            log_print(f"Wait for ru_emulator throughput start ... ({timestamp}) - ({len_result}) timeout")
             break
 
         result_list = parse_ru_result(ru_log_file, cell_num, maxRetries=1)

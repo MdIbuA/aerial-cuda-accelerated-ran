@@ -209,7 +209,6 @@ class TestVector:
 
 
         return attr_dict
-        print (tv.name, self.algoOptions)
 
     def check_pdsch_cases(self, sched_slot=None):
         attr_dict = {}

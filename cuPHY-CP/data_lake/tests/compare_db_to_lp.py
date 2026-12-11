@@ -542,7 +542,6 @@ def compare_tv_to_fh(slot_configs: List[SlotConfig]):
 			else:
 				print(f"Shape mismatch for Slot {slot}, CellId {cell_id}")
 				print(f"FH shape: {fh_x_tf.shape}, TV shape: {tv_x_tf.shape}")
-				mismatchCount += 1
 				mismatches.append((slot, cell_id))
 
 	# Print summary
